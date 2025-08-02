@@ -1,0 +1,45 @@
+
+Talab 1. Profile (user)
+    profileRegistration - metodi orqali user sistemadan registratsiyadan o'tadi.
+        Yangi register bo'lgan user ning statusi - Created bo'ladi.
+        profileRegistration - metodi orqali faqat Profile tipdagi profile lar bo'lishi mumkin.
+        Metod userni sistamada yaratganidan keyin telefon raqamni tasdiqlash uchun unga sms jo'natadi.
+        Sms 5 raqamli bo'lsin. Sms 1taqida validniy bo'lsin.
+        Metod userga ketgan sms kodni return qiladi.
+        Agar sistemada bunaqa phone mavjut bo'lsa UserExistsException yaratilsin.
+        Bu method orqali faqat USER role ga ega bo'lgan Profile lar create qilinadi.
+            Ya'ni Profile ning role USER bo'ladi.
+        ADMIN tipli profile siztemaga oldinga kitirilgan bo'ladi.
+            ProfileService da init method ochib o'zingiz admin yaratib qo'ying.
+
+    confirm() - metodi  user ga phone tegishli ekanligini tasdiqlash mumkin.
+        User phone raqami va sms code ni kiritadi.
+        Metod shu phone ga shu sms ketgami yo'qmi tekshiradi. Sms ketgan vaqti 1daqiqadan oshmashligi kerak.
+        Agar userning statusi Created bo'lsa uning statusi Active bo'lsin.
+        Agar userning statusi  Active bo'lsa demak user authorizationdan kelgan va u mafaqiyatli authorizationdan o'tdi degani.
+
+    authorization() - metodi userda authorization uchun ishlatiladi. Login metod desa ham bo'ldi.
+        method profile ning login va password ni qabul qiladi va sistemada shunaqa profile forligini tekshiradi.
+        Agar user bo'lmasa ProfileNotFoundException tashasin.
+        Agar Userning statusi Blocked bo'lsa NotAllowedException tashlansin.
+        Agar hammasi OK bo'lsa user authorization dan o'tgan bo'ladi. Ya'ni login qilgan hisoblanadi va
+            konsolga siz log-in qildizgiz deb chiqaradi.
+
+
+    blockProfile() - metodi userni blocklash uchun ishlatiladi.
+        Methodga keladigan o'zgaruvchilar:
+            userPhone - block qilinmoqchi bo'lgan profile ning raqami.
+            adminPhone - mujorat qilayotgan Profile ning raqami.
+         Agar userPhone yoki  adminPhone bo'lmasa UserNotFoundException tashalsin.
+         Agar adminPhone li bo'lgan Profile ADMIN rolge ega bo'lmasa MethodNotAllowedException tashalsin.
+        Agar Hammasi OK bo'lsa user ni statusi Blocked bo'lsin.
+
+    getAllProfileByStatus() - metodi  tegislish statusdagi userlarni ro'yhatini return qiladi.
+                           Profile bu methodni ishlatishi uchun u oldin authorization dan o'tgan bo'lishi kerak.
+
+    Xar bitta SMS ni statusi bo'ladi. Send bu jo'natilgan sms lar.
+        Used - ishlatilgan Sms.
+
+    printSmsList() - Sistemada barcha jo'natilgan Sms larni konsolga chiqaradi.
+        Yuborilgan vaqti kamayish bo'yicha.
+           Profile bu methodni ishlatishi uchun u oldin authorization dan o'tgan bo'lishi kerak.
